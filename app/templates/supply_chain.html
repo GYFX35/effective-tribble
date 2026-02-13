@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Supply Chain Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Supply Chain Management</h1>
+    <p>Optimize and manage your entire supply chain with our integrated tools.</p>
+
+    <div class="feature">
+        <h2>Inventory Management</h2>
+        <p>Monitor stock levels across multiple locations in real-time.</p>
+        <div id="inventory-list">
+            <!-- Inventory data will be loaded here via API -->
+            <p>Loading inventory data...</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <h2>Supplier Relations</h2>
+        <p>Manage your supplier database and track performance metrics.</p>
+    </div>
+</div>
+
+<script>
+    fetch('/api/inventory')
+        .then(response => response.json())
+        .then(data => {
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = '<table><tr><th>Item</th><th>Quantity</th><th>Location</th></tr>' +
+                data.map(item => `<tr><td>${item.item}</td><td>${item.quantity}</td><td>${item.location}</td></tr>`).join('') +
+                '</table>';
+        });
+</script>
+{% endblock %}

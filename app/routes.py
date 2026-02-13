@@ -26,6 +26,26 @@ def assistance():
 def astronomy():
     return render_template('astronomy.html')
 
+@app.route('/supply_chain')
+def supply_chain():
+    return render_template('supply_chain.html')
+
+@app.route('/data_engineering')
+def data_engineering():
+    return render_template('data_engineering.html')
+
+@app.route('/incoterms')
+def incoterms():
+    return render_template('incoterms.html')
+
+@app.route('/ai_services')
+def ai_services():
+    return render_template('ai_services.html')
+
+@app.route('/master_tools')
+def master_tools():
+    return render_template('master_tools.html')
+
 @app.route('/api/shipments', methods=['GET'])
 def get_shipments():
     """
@@ -47,7 +67,7 @@ def get_shipments():
     ]
     return jsonify(shipments)
 
-from app.ai import get_optimal_route
+from app.ai import get_optimal_route, get_predictive_analytics, get_demand_forecast
 
 @app.route('/api/optimal_route', methods=['POST'])
 def optimal_route():
@@ -66,3 +86,48 @@ def optimal_route():
 
     route = get_optimal_route(origin, destination)
     return jsonify(route)
+
+@app.route('/api/inventory', methods=['GET'])
+def get_inventory():
+    """
+    API endpoint to retrieve inventory levels.
+    """
+    inventory = [
+        {'item': 'Pallets', 'quantity': 500, 'location': 'Warehouse A'},
+        {'item': 'Containers', 'quantity': 50, 'location': 'Port B'}
+    ]
+    return jsonify(inventory)
+
+@app.route('/api/incoterms', methods=['GET'])
+def get_incoterms():
+    """
+    API endpoint to retrieve Incoterms information.
+    """
+    incoterms = [
+        {'code': 'EXW', 'name': 'Ex Works', 'description': 'Seller makes goods available at their premises.'},
+        {'code': 'FOB', 'name': 'Free On Board', 'description': 'Seller delivers goods on board the vessel.'},
+        {'code': 'CIF', 'name': 'Cost, Insurance and Freight', 'description': 'Seller pays for cost, insurance, and freight to destination port.'}
+    ]
+    return jsonify(incoterms)
+
+@app.route('/api/predictive_analytics', methods=['POST'])
+def predictive_analytics():
+    data = request.get_json()
+    result = get_predictive_analytics(data)
+    return jsonify(result)
+
+@app.route('/api/demand_forecast', methods=['POST'])
+def demand_forecast():
+    data = request.get_json()
+    result = get_demand_forecast(data)
+    return jsonify(result)
+
+from app.data_engineering import get_data_insights
+
+@app.route('/api/data_insights', methods=['GET'])
+def data_insights():
+    """
+    API endpoint to retrieve data engineering insights.
+    """
+    insights = get_data_insights()
+    return jsonify(insights)
