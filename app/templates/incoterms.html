@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Incoterms 2020 Reference{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Incoterms 2020 Reference</h1>
+    <p>A quick reference guide to the International Commercial Terms.</p>
+
+    <div id="incoterms-list">
+        <!-- Incoterms data will be loaded here via API -->
+        <p>Loading Incoterms...</p>
+    </div>
+</div>
+
+<script>
+    fetch('/api/incoterms')
+        .then(response => response.json())
+        .then(data => {
+            const list = document.getElementById('incoterms-list');
+            list.innerHTML = '<table><tr><th>Code</th><th>Name</th><th>Description</th></tr>' +
+                data.map(item => `<tr><td><strong>${item.code}</strong></td><td>${item.name}</td><td>${item.description}</td></tr>`).join('') +
+                '</table>';
+        });
+</script>
+{% endblock %}
